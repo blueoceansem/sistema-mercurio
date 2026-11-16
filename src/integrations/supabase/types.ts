@@ -14,7 +14,36 @@ export type Database = {
   }
   public: {
     Tables: {
-      [_ in never]: never
+      trial_signups: {
+        Row: {
+          company: string
+          created_at: string
+          current_system: string
+          email: string
+          full_name: string
+          id: string
+          whatsapp: string
+        }
+        Insert: {
+          company: string
+          created_at?: string
+          current_system: string
+          email: string
+          full_name: string
+          id?: string
+          whatsapp: string
+        }
+        Update: {
+          company?: string
+          created_at?: string
+          current_system?: string
+          email?: string
+          full_name?: string
+          id?: string
+          whatsapp?: string
+        }
+        Relationships: []
+      }
     }
     Views: {
       [_ in never]: never
