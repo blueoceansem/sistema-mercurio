@@ -20,8 +20,19 @@ import avLuzia from "@/assets/av_luzia.png.asset.json";
 import avMorgana from "@/assets/av_morgana.png.asset.json";
 import avGerente from "@/assets/av_gerente.png.asset.json";
 
+const GTM_ID = "GTM-PDMV52DX";
+
 export const Route = createFileRoute("/")({
   head: () => ({
+    scripts: [
+      {
+        children: `(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','${GTM_ID}');`,
+      },
+    ],
     meta: [
       { title: "Mercúrio ERP para distribuidoras | Teste 7 dias grátis" },
       { name: "description", content: "Conecte pedidos, estoque, emissão de notas e financeiro da sua distribuidora com o Mercúrio ERP. Teste 7 dias grátis." },
@@ -79,6 +90,15 @@ const testimonials: [string, string, string, string][] = [
 function Index() {
   return (
     <main className="overflow-x-hidden bg-background text-foreground">
+      <noscript>
+        <iframe
+          src={`https://www.googletagmanager.com/ns.html?id=${GTM_ID}`}
+          title="Google Tag Manager"
+          height="0"
+          width="0"
+          style={{ display: "none", visibility: "hidden" }}
+        />
+      </noscript>
       {/* HERO */}
       <section className="relative bg-hero hero-cut pb-56 text-primary-foreground md:pb-72">
         <div className="pointer-events-none absolute -right-40 -top-40 h-[640px] w-[640px] animate-spin-slow rounded-full border-[60px] border-primary-foreground/5" />
