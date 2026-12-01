@@ -24,6 +24,7 @@ export type Database = {
           id: string
           whatsapp: string
         }
+        ComputedFields: never
         Insert: {
           company: string
           created_at?: string
